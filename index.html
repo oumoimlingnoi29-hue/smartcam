@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>Object Counter Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="shell">
+    <aside class="side-panel">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div>
+          <h1>Object Counter</h1>
+          <p>AI Vision Studio</p>
+        </div>
+      </div>
+
+      <div class="status-card">
+        <span class="status-label">Camera Status</span>
+        <strong id="statusText">Offline</strong>
+        <div class="status-line">
+          <span id="statusDot" class="dot"></span>
+          <span id="modelText">Model not loaded</span>
+        </div>
+      </div>
+
+      <div class="metric-list">
+        <div class="metric">
+          <span>People</span>
+          <strong id="personCount">0</strong>
+          <small>Visible now <b id="personLive">0</b></small>
+        </div>
+        <div class="metric">
+          <span>Motorcycles</span>
+          <strong id="motorbikeCount">0</strong>
+          <small>Visible now <b id="motorbikeLive">0</b></small>
+        </div>
+        <div class="metric">
+          <span>Cars</span>
+          <strong id="carCount">0</strong>
+          <small>Visible now <b id="carLive">0</b></small>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <label>
+          Confidence
+          <div class="range-row">
+            <input id="confidenceInput" type="range" min="30" max="90" value="60" />
+            <span id="confidenceText">60%</span>
+          </div>
+        </label>
+
+        <label>
+          Tracking Memory
+          <select id="trackTimeInput">
+            <option value="4000">Fast / 4s</option>
+            <option value="7000" selected>Balanced / 7s</option>
+            <option value="11000">Stable / 11s</option>
+          </select>
+        </label>
+
+        <label>
+          People Alert
+          <input id="personAlertInput" type="number" value="10" min="1" />
+        </label>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Live Monitoring</p>
+          <h2>Camera Feed</h2>
+        </div>
+        <div id="clock" class="clock">--:--:--</div>
+      </header>
+
+      <section class="camera-frame">
+        <video id="webcam" autoplay muted playsinline></video>
+        <canvas id="overlay"></canvas>
+
+        <div id="placeholder" class="placeholder">
+          <div>
+            <p class="eyebrow">Ready to start</p>
+            <h3>Open your camera to begin detection</h3>
+            <p>The camera opens first, then the AI model loads in the background.</p>
+          </div>
+        </div>
+
+        <div id="loading" class="loading hidden">
+          <div class="loader"></div>
+          <span>Loading AI model</span>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <button id="startBtn" class="btn primary">Open Camera</button>
+        <button id="stopBtn" class="btn danger" disabled>Stop</button>
+        <button id="resetBtn" class="btn">Reset</button>
+        <button id="fullscreenBtn" class="btn">Fullscreen</button>
+        <button id="exportBtn" class="btn">Export CSV</button>
+      </section>
+
+      <section class="activity-card">
+        <div class="activity-header">
+          <div>
+            <p class="eyebrow">Activity</p>
+            <h3>Event Log</h3>
+          </div>
+          <button id="clearLogBtn" class="btn small">Clear Log</button>
+        </div>
+        <div id="logList" class="log-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js" defer></script>
+  <script src="./script.js" defer></script>
+</body>
+</html>
